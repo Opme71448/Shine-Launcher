@@ -11,7 +11,7 @@ pub const ACCENT: u32 = 0x9b5cff;
 pub const TINT: f32 = 0.06;
 pub const BLUR: f32 = 24.;
 /// Behind the scene before it is drawn.
-pub const PAGE: u32 = 0x0a0919;
+pub const PAGE: u32 = 0x080615;
 /// The dark text on a light accent, and on the white buttons.
 pub const ON_LIGHT: u32 = 0x100a1f;
 /// A running game or server, and a ready instance.
@@ -37,15 +37,15 @@ pub mod radius {
     /// Dialogs.
     pub const MODAL: f32 = 28.;
     /// Panels (the sidebar, cards, the tabbed panel).
-    pub const PANEL: f32 = 20.;
+    pub const PANEL: f32 = 22.;
     /// Menus and popovers; choice cards in dialogs.
-    pub const POPOVER: f32 = 16.;
+    pub const POPOVER: f32 = 18.;
     /// The Play group, the big icon buttons, the top bar's tab strip.
-    pub const LARGE: f32 = 14.;
+    pub const LARGE: f32 = 16.;
     /// Rows, chips, fields in dialogs.
-    pub const ROW: f32 = 12.;
+    pub const ROW: f32 = 13.;
     /// Buttons, tabs, small fields, menu rows.
-    pub const CONTROL: f32 = 10.;
+    pub const CONTROL: f32 = 11.;
     /// The sidebar rows' ⋯ button.
     pub const SMALL: f32 = 9.;
 }
