@@ -233,13 +233,24 @@ impl Launcher {
             .child(
                 div()
                     .min_w_0()
-                    .truncate()
-                    .font_family(horizon_theme::glass::DISPLAY_FONT)
-                    .font_weight(FontWeight::SEMIBOLD)
-                    .text_size(px(64.))
-                    .line_height(px(64.))
-                    .text_color(white(ink::FULL))
-                    .child(instance.name),
+                    .flex()
+                    .flex_col()
+                    .gap(px(4.))
+                    .child(
+                        ui::text(11., FontWeight::SEMIBOLD, ui::color(self.look.accent))
+                            .child("SELECTED INSTANCE"),
+                    )
+                    .child(
+                        div()
+                            .min_w_0()
+                            .truncate()
+                            .font_family(horizon_theme::glass::DISPLAY_FONT)
+                            .font_weight(FontWeight::SEMIBOLD)
+                            .text_size(px(64.))
+                            .line_height(px(64.))
+                            .text_color(white(ink::FULL))
+                            .child(instance.name),
+                    ),
             )
     }
 
