@@ -414,6 +414,13 @@ impl Launcher {
                 .into_any_element()
         };
         let about = card()
+            .child(index_row(
+                0,
+                "Shine Launcher",
+                note("Created by Sunshine · Powered by the Starling/Horizon engine."),
+                None,
+                &t,
+            ))
             .child(self.location_row(0, cx).mb(px(0.)))
             .child(index_row(
                 0,
