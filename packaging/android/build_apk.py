@@ -42,7 +42,7 @@ LABEL = "Starling"
 # StarlingPreview) and its own sign-in and game files. Preview is what starling-client/starling's
 # CI builds, signed with that repository's test key: the release key stays out of it.
 DEV_SUFFIX = ".dev"
-VARIANTS = {"dev": (DEV_SUFFIX, " Dev"), "preview": (".preview", " Preview")}
+VARIANTS = {"dev": (DEV_SUFFIX, " Dev"), "preview": (".preview", " Preview"), "shine": (".shine", "")}
 VERSION_NAME = "0.9.0"
 VERSION_CODE = 14
 MIN_SDK = 26  # AAudio (cpal)
@@ -368,7 +368,7 @@ def link_resources(aapt2, android_jar, out, assets, variant, abi=ABI):
     manifest = (HERE / "AndroidManifest.xml").read_text(encoding="utf-8")
     suffix, label_suffix = VARIANTS[variant] if variant else ("", "")
     application_id = APPLICATION_ID + suffix
-    label = LABEL + label_suffix
+    label = "Shine Launcher" if variant == "shine" else LABEL + label_suffix
     manifest = manifest.replace("@APPLICATION_ID@", application_id).replace("@LABEL@", label)
     if abi != ABI:
         # Additional architectures may expose GLES only. Validate actual GPU limits.
@@ -521,6 +521,10 @@ def main():
         "--preview", action="store_true",
         help=f"Starling Preview ({APPLICATION_ID}{VARIANTS['preview'][0]}), the organisation's CI build",
     )
+    parser.add_argument(
+        "--shine", action="store_true",
+        help=f"Shine Launcher ({APPLICATION_ID}{VARIANTS['shine'][0]}), the Shine UI fork build",
+    )
     parser.add_argument("--abi", choices=TARGETS, default=ABI, help="Android ABI (default: arm64-v8a)")
     args = parser.parse_args()
     triple, _, _ = TARGETS[args.abi]
@@ -559,7 +563,7 @@ def main():
         # builds (--library-only) don't need one.
         shutil.copyfile(built, out / f"lib{LIBRARY}-symbols.so")
 
-    variant = "dev" if args.dev else "preview" if args.preview else None
+    variant = "dev" if args.dev else "shine" if args.shine else "preview" if args.preview else None
     link_resources(
         tool(build_tools, "aapt2"), android_jar, out, assets(out, args.abi), variant, args.abi
     )
@@ -576,7 +580,7 @@ def main():
     add_code(out / "base.apk", libraries, dex, out / "unsigned.apk", args.abi)
     aligned = out / "aligned.apk"
     run(tool(build_tools, "zipalign"), "-P", "16", "-f", "4", out / "unsigned.apk", aligned)
-    apk = out / f"starling{'-' + variant if variant else ''}-{VERSION_NAME}-{args.abi}.apk"
+    apk = out / f"{'shine' if variant == 'shine' else 'starling'}{'-' + variant if variant and variant != 'shine' else ''}-{VERSION_NAME}-{args.abi}.apk"
     sign(build_tools, aligned, apk, out)
     print(apk)
     if args.zip:
