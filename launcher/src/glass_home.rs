@@ -126,6 +126,11 @@ impl Launcher {
             .flex_col()
             .min_w_0()
             .pt(px(64. - crate::glass::CONTENT_INSET))
+            .child(
+                ui::text(12., FontWeight::SEMIBOLD, ui::color(self.look.accent))
+                    .mb(px(10.))
+                    .child("SHINE LAUNCHER"),
+            )
             .child(self.edition_tabs(java.is_some(), cx))
             .child(self.home_title(cx))
             .child(self.played_text(cx))
