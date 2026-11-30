@@ -121,11 +121,13 @@ impl Launcher {
                 )
                 .child(self.glass_join_friend(tag, false, cx))
         };
-        div()
+        crate::glass::plate(radius::PANEL)
+            .p(px(24.))
+            .mb(px(18.))
             .flex()
             .flex_col()
             .min_w_0()
-            .pt(px(64. - crate::glass::CONTENT_INSET))
+            .pt(px(18.))
             .child(
                 ui::text(12., FontWeight::SEMIBOLD, ui::color(self.look.accent))
                     .mb(px(10.))
