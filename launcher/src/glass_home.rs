@@ -131,7 +131,7 @@ impl Launcher {
             .child(
                 ui::text(12., FontWeight::SEMIBOLD, ui::color(self.look.accent))
                     .mb(px(10.))
-                    .child("SHINE LAUNCHER"),
+                    .child("SHINE LAUNCHER  ·  26.3"),
             )
             .child(self.edition_tabs(java.is_some(), cx))
             .child(self.home_title(cx))
