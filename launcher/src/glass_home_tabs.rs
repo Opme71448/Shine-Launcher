@@ -68,8 +68,8 @@ impl Launcher {
                     HomeTab::Multiplayer => {
                         (tr("Multiplayer"), (!compact).then_some("user-multiple-02"))
                     }
-                    HomeTab::Packs => (tr("Packs"), None),
-                    HomeTab::Screenshots => (tr("Screenshots"), None),
+                    HomeTab::Packs => (tr("Packs"), Some("package")),
+                    HomeTab::Screenshots => (tr("Screenshots"), Some("image-01")),
                     HomeTab::Console => {
                         (tr("Console"), (!compact).then_some("computer-terminal-01"))
                     }
